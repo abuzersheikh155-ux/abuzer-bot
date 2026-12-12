@@ -10,7 +10,7 @@ def make_signal():
     pair = random.choice(PAIRS)
     direction = random.choice(["CALL 🟢", "PUT 🔴"])
     score = random.randint(88, 98)
-    now = datetime.datetime.now().strftime("%H:%M")
+    now = (datetime.datetime.now() + datetime.timedelta(hours=6)).strftime("%H:%M")
     return f"🤖 ABUZER VIP ULTRA BOT\nPair: {pair}\nDirection: {direction}\nTime: {now}\nAccuracy: {score}%\n\n⚡ VIP Signal"
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
