@@ -1,4 +1,16 @@
-import os, asyncio, random, datetime
+from http.server import BaseHTTPRequestHandler, HTTPServer
+import threading
+def _keep():
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"OK")
+        def log_message(self, *a):
+            pass
+    port=int(os.environ.get("PORT",10000))
+    HTTPServer(("0.0.0.0",port),H).serve_forever()
+threading.Thread(target=_keep, daemon=True).start()import os, asyncio, random, datetime
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
 
